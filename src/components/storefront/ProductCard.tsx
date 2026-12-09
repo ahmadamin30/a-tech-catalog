@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
+  Check,
   CheckCircle2,
   Eye,
   Minus,
@@ -18,17 +19,32 @@ interface ProductCardProps {
   product: StorefrontProduct;
   currencySymbol: string;
   onQuickView: (product: StorefrontProduct) => void;
-  onAddToCartPlaceholder: (product: StorefrontProduct, quantity: number) => void;
+  onAddToCart: (product: StorefrontProduct, quantity: number) => void;
 }
 
 export function ProductCard({
   product,
   currencySymbol,
   onQuickView,
-  onAddToCartPlaceholder,
+  onAddToCart,
 }: ProductCardProps) {
   const { t, getLocalizedField, formatPrice } = useLanguage();
   const [quantity, setQuantity] = useState(1);
+  const [justAdded, setJustAdded] = useState(false);
+  const addedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+    };
+  }, []);
+
+  const handleAddClick = () => {
+    onAddToCart(product, quantity);
+    setJustAdded(true);
+    if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+    addedTimerRef.current = setTimeout(() => setJustAdded(false), 1200);
+  };
 
   const productName = getLocalizedField(product, "name");
   const categoryName = getLocalizedField(product.category, "name");
@@ -242,13 +258,26 @@ export function ProductCard({
             <button
               type="button"
               disabled={!product.inStock}
-              onClick={() => onAddToCartPlaceholder(product, quantity)}
-              className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-3 text-xs font-bold text-zinc-950 shadow-sm shadow-emerald-500/20 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500 disabled:shadow-none"
+              onClick={handleAddClick}
+              className={`flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-bold shadow-sm transition disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500 disabled:shadow-none ${
+                justAdded
+                  ? "bg-emerald-400 text-zinc-950 shadow-emerald-400/30"
+                  : "bg-emerald-500 text-zinc-950 shadow-emerald-500/20 hover:bg-emerald-400"
+              }`}
             >
-              <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">
-                {product.inStock ? t("stock.addToCart") : t("stock.soldOut")}
-              </span>
+              {justAdded ? (
+                <>
+                  <Check className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{t("cart.addedToCart")}</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">
+                    {product.inStock ? t("stock.addToCart") : t("stock.soldOut")}
+                  </span>
+                </>
+              )}
             </button>
           </div>
         </div>

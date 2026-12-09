@@ -90,7 +90,17 @@
     "orderNumber": "Sipariş No",
     "requiredField": "Bu alan zorunludur",
     "wholesaleProgress": "Toptan eşiği: {current}/{min} adet",
-    "almostWholesale": "Toptan fiyata {remaining} adet kaldı!"
+    "almostWholesale": "Toptan fiyata {remaining} adet kaldı!",
+    "upsellNudge": "Toptan fiyat ({price}/adet) için {remaining} adet daha ekleyin ve {savings} tasarruf edin!",
+    "quickUpgrade": "+{remaining} Ekle",
+    "addedToCart": "Sepete eklendi",
+    "viewCart": "Sepeti Gör",
+    "submittingOrder": "Sipariş oluşturuluyor...",
+    "orderConfirmedTitle": "Siparişiniz Oluşturuldu!",
+    "orderConfirmedSubtitle": "Siparişiniz kaydedildi ve WhatsApp mesajınız hazırlandı.",
+    "openWhatsappAgain": "WhatsApp'ı Tekrar Aç",
+    "continueShopping": "Alışverişe Devam Et",
+    "orderSubmitError": "Sipariş kaydedilirken bir hata oluştu. Lütfen tekrar deneyin."
   },
   "whatsapp": {
     "header": "Yeni Sipariş Talebi",

@@ -10,8 +10,8 @@ interface HeaderProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
   onLogoClick: () => void;
-  onCartPlaceholderClick?: () => void;
-  cartCount?: number;
+  onCartClick: () => void;
+  cartCount: number;
 }
 
 const LOCALE_SHORT_LABELS: Record<Locale, string> = {
@@ -25,8 +25,8 @@ export function Header({
   searchQuery,
   onSearchChange,
   onLogoClick,
-  onCartPlaceholderClick,
-  cartCount = 0,
+  onCartClick,
+  cartCount,
 }: HeaderProps) {
   const { language, setLanguage, t } = useLanguage();
 
@@ -106,10 +106,10 @@ export function Header({
               })}
             </div>
 
-            {/* Cart Trigger Placeholder */}
+            {/* Cart Trigger */}
             <button
               type="button"
-              onClick={onCartPlaceholderClick}
+              onClick={onCartClick}
               aria-label={t("nav.cart")}
               title={t("nav.cart")}
               className="relative flex h-10 items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-3 text-sm font-medium text-zinc-100 transition hover:border-emerald-500/50 hover:bg-zinc-800/80"

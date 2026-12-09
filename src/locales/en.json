@@ -90,7 +90,17 @@
     "orderNumber": "Order No",
     "requiredField": "This field is required",
     "wholesaleProgress": "Wholesale threshold: {current}/{min} pcs",
-    "almostWholesale": "Only {remaining} more for wholesale pricing!"
+    "almostWholesale": "Only {remaining} more for wholesale pricing!",
+    "upsellNudge": "Add {remaining} more pcs to unlock Wholesale Price ({price}/pc) and save {savings}!",
+    "quickUpgrade": "+{remaining} pcs",
+    "addedToCart": "Added to cart",
+    "viewCart": "View Cart",
+    "submittingOrder": "Creating order...",
+    "orderConfirmedTitle": "Order Confirmed!",
+    "orderConfirmedSubtitle": "Your order has been logged and your WhatsApp invoice is ready.",
+    "openWhatsappAgain": "Open WhatsApp Again",
+    "continueShopping": "Continue Shopping",
+    "orderSubmitError": "Failed to save order. Please try again."
   },
   "whatsapp": {
     "header": "New Order Request",

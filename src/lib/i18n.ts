@@ -146,8 +146,8 @@ export function buildWhatsAppInvoiceMessage(input: WhatsAppInvoiceInput): string
   const t = getDictionary(locale).whatsapp;
 
   const lines: string[] = [
-    `*${input.storeName} — ${t.header}*`,
-    `${t.orderNo}: *${input.orderNumber}*`,
+    `*${input.storeName} — ${t.header} (#${input.orderNumber})*`,
+    `${t.orderNo}: *#${input.orderNumber}*`,
     `${t.customer}: ${input.customerName}`,
     `${t.phone}: ${input.customerPhone}`,
   ];
@@ -160,13 +160,13 @@ export function buildWhatsAppInvoiceMessage(input: WhatsAppInvoiceInput): string
 
   input.items.forEach((item, index) => {
     const tierLabel = item.tier === "wholesale" ? t.wholesaleTag : t.retailTag;
-    const skuPart = item.sku ? ` [${item.sku}]` : "";
+    const skuPart = item.sku ? ` (${item.sku})` : "";
     lines.push(
       `${index + 1}. ${item.name}${skuPart} — ${item.quantity} ${t.qtyShort} x ${formatCurrency(
         item.unitPrice,
         currency,
         locale
-      )} (${tierLabel}) = *${formatCurrency(item.subtotal, currency, locale)}*`
+      )} [${tierLabel}] = *${formatCurrency(item.subtotal, currency, locale)}*`
     );
   });
 

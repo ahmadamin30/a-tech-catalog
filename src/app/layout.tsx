@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cairo, Geist_Mono, Inter } from "next/font/google";
+import { CartProvider } from "@/context/CartContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
@@ -39,7 +40,9 @@ export default function RootLayout({
       className={`dark ${inter.variable} ${cairo.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-50 selection:bg-emerald-500/30 selection:text-emerald-200">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <CartProvider>{children}</CartProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

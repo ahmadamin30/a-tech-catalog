@@ -1,13 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PackageSearch, RotateCcw } from "lucide-react";
+import { CheckCircle2, PackageSearch, RotateCcw } from "lucide-react";
+import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
 import type {
   StorefrontCategory,
   StorefrontProduct,
   StorefrontSettings,
 } from "@/types/catalog";
+import { CartDrawer } from "./CartDrawer";
 import { CategoryBar } from "./CategoryBar";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
@@ -27,6 +29,7 @@ export function StorefrontClient({
   initialProducts,
 }: StorefrontClientProps) {
   const { t, getLocalizedField, formatPrice } = useLanguage();
+  const { addItem, totalItems, openCart } = useCart();
 
   const [categories] = useState<StorefrontCategory[]>(initialCategories);
   const [products, setProducts] = useState<StorefrontProduct[]>(initialProducts);
@@ -127,8 +130,9 @@ export function StorefrontClient({
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [handleClearFilters]);
 
-  const handleAddToCartPlaceholder = useCallback(
+  const handleAddToCart = useCallback(
     (product: StorefrontProduct, quantity: number) => {
+      addItem(product, quantity);
       const name = getLocalizedField(product, "name");
       const isWholesale = quantity >= product.minWholesaleQty;
       const unitPrice = isWholesale
@@ -142,7 +146,7 @@ export function StorefrontClient({
         `${quantity}x ${name} • ${formatPrice(unitPrice * quantity, currencySymbol)} (${tierLabel})`
       );
     },
-    [currencySymbol, formatPrice, getLocalizedField, showToast, t]
+    [addItem, currencySymbol, formatPrice, getLocalizedField, showToast, t]
   );
 
   return (
@@ -152,8 +156,8 @@ export function StorefrontClient({
         searchQuery={searchInput}
         onSearchChange={setSearchInput}
         onLogoClick={handleLogoClick}
-        onCartPlaceholderClick={() => showToast(t("cart.emptyTitle"))}
-        cartCount={0}
+        onCartClick={openCart}
+        cartCount={totalItems}
       />
 
       <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 sm:px-6 lg:px-8">
@@ -243,7 +247,7 @@ export function StorefrontClient({
                 product={product}
                 currencySymbol={currencySymbol}
                 onQuickView={setQuickViewProduct}
-                onAddToCartPlaceholder={handleAddToCartPlaceholder}
+                onAddToCart={handleAddToCart}
               />
             ))}
           </div>
@@ -259,18 +263,32 @@ export function StorefrontClient({
           product={quickViewProduct}
           currencySymbol={currencySymbol}
           onClose={() => setQuickViewProduct(null)}
-          onAddToCartPlaceholder={handleAddToCartPlaceholder}
+          onAddToCart={handleAddToCart}
         />
       )}
 
-      {/* Subtle Action Feedback Toast */}
+      {/* Slide-Over Cart & WhatsApp Checkout Drawer */}
+      <CartDrawer initialSettings={initialSettings} />
+
+      {/* Emerald Confirmation Toast */}
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 end-5 z-50 max-w-sm rounded-xl border border-emerald-500/40 bg-zinc-900/95 px-4 py-3 text-xs font-medium text-zinc-100 shadow-2xl shadow-black/60 backdrop-blur"
+          className="fixed bottom-5 end-5 z-40 flex max-w-md items-center gap-3 rounded-xl border border-emerald-500/45 bg-zinc-900/95 px-4 py-3 text-xs font-medium text-zinc-100 shadow-2xl shadow-black/60 backdrop-blur"
         >
-          {toastMessage}
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+          <span className="line-clamp-2 flex-1">{toastMessage}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setToastMessage(null);
+              openCart();
+            }}
+            className="shrink-0 rounded-lg bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-300 transition hover:bg-emerald-500 hover:text-zinc-950"
+          >
+            {t("cart.viewCart")}
+          </button>
         </div>
       )}
     </div>

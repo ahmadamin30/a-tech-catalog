@@ -90,7 +90,17 @@
     "orderNumber": "رقم الطلب",
     "requiredField": "هذا الحقل مطلوب",
     "wholesaleProgress": "حد الجملة: {current}/{min} قطع",
-    "almostWholesale": "متبقي {remaining} قطع للوصول لسعر الجملة!"
+    "almostWholesale": "متبقي {remaining} قطع للوصول لسعر الجملة!",
+    "upsellNudge": "أضف {remaining} قطع إضافية لتفعيل سعر الجملة ({price}/قطعة) وتوفير {savings}!",
+    "quickUpgrade": "+{remaining} قطعة",
+    "addedToCart": "تمت الإضافة إلى السلة",
+    "viewCart": "عرض السلة",
+    "submittingOrder": "جاري تسجيل الطلب...",
+    "orderConfirmedTitle": "تم تسجيل طلبك بنجاح!",
+    "orderConfirmedSubtitle": "تم حفظ طلبك وتجهيز فاتورة واتساب الخاصة بك.",
+    "openWhatsappAgain": "فتح واتساب مجدداً",
+    "continueShopping": "متابعة التسوق",
+    "orderSubmitError": "تعذر حفظ الطلب. يرجى المحاولة مرة أخرى."
   },
   "whatsapp": {
     "header": "طلب جديد",

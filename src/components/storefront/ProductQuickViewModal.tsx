@@ -18,14 +18,14 @@ interface ProductQuickViewModalProps {
   product: StorefrontProduct | null;
   currencySymbol: string;
   onClose: () => void;
-  onAddToCartPlaceholder: (product: StorefrontProduct, quantity: number) => void;
+  onAddToCart: (product: StorefrontProduct, quantity: number) => void;
 }
 
 export function ProductQuickViewModal({
   product,
   currencySymbol,
   onClose,
-  onAddToCartPlaceholder,
+  onAddToCart,
 }: ProductQuickViewModalProps) {
   const { t, getLocalizedField, formatPrice } = useLanguage();
   const [quantity, setQuantity] = useState(1);
@@ -308,7 +308,7 @@ export function ProductQuickViewModal({
               type="button"
               disabled={!product.inStock}
               onClick={() => {
-                onAddToCartPlaceholder(product, quantity);
+                onAddToCart(product, quantity);
                 onClose();
               }}
               className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 text-sm font-bold text-zinc-950 shadow-sm shadow-emerald-500/20 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500 disabled:shadow-none"

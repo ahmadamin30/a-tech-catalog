@@ -8,6 +8,7 @@ import {
   trimToNonEmpty,
   trimToNull,
 } from "@/lib/api-utils";
+import { requireAdminAuth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 const DEFAULT_IMAGE_URL = "/images/products/placeholder.svg";
@@ -39,6 +40,9 @@ export async function GET(_request: Request, context: RouteContext) {
 }
 
 export async function PATCH(request: Request, context: RouteContext) {
+  const authError = await requireAdminAuth(request);
+  if (authError) return authError;
+
   const { id } = await context.params;
   const parsed = await parseJsonBody(request);
   if (!parsed.ok) return parsed.response;
@@ -180,7 +184,10 @@ export async function PATCH(request: Request, context: RouteContext) {
   }
 }
 
-export async function DELETE(_request: Request, context: RouteContext) {
+export async function DELETE(request: Request, context: RouteContext) {
+  const authError = await requireAdminAuth(request);
+  if (authError) return authError;
+
   const { id } = await context.params;
 
   try {

@@ -9,6 +9,7 @@ import {
   trimToNonEmpty,
   trimToNull,
 } from "@/lib/api-utils";
+import { requireAdminAuth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 const DEFAULT_IMAGE_URL = "/images/products/placeholder.svg";
@@ -72,6 +73,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const authError = await requireAdminAuth(request);
+  if (authError) return authError;
+
   const parsed = await parseJsonBody(request);
   if (!parsed.ok) return parsed.response;
 

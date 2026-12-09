@@ -7,6 +7,7 @@ import {
   trimToNonEmpty,
   trimToNull,
 } from "@/lib/api-utils";
+import { requireAdminAuth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 async function generateUniqueCategorySlug(baseSource: string): Promise<string> {
@@ -69,6 +70,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const authError = await requireAdminAuth(request);
+  if (authError) return authError;
+
   const parsed = await parseJsonBody(request);
   if (!parsed.ok) return parsed.response;
 

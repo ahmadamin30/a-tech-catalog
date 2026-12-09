@@ -6,6 +6,7 @@ import {
   parseJsonBody,
   trimToNonEmpty,
 } from "@/lib/api-utils";
+import { requireAdminAuth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 const DEFAULT_SETTINGS_ID = "default";
@@ -49,6 +50,9 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
+  const authError = await requireAdminAuth(request);
+  if (authError) return authError;
+
   const parsed = await parseJsonBody(request);
   if (!parsed.ok) return parsed.response;
 

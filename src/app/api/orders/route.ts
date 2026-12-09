@@ -8,6 +8,7 @@ import {
   trimToNonEmpty,
   trimToNull,
 } from "@/lib/api-utils";
+import { requireAdminAuth } from "@/lib/auth";
 import { normalizeLocale } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
 
@@ -56,6 +57,9 @@ function normalizeItemsJson(rawItemsJson: unknown, rawItems?: unknown): string |
 }
 
 export async function GET(request: Request) {
+  const authError = await requireAdminAuth(request);
+  if (authError) return authError;
+
   try {
     const { searchParams } = new URL(request.url);
     const statusParam = searchParams.get("status")?.trim();

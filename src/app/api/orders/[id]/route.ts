@@ -5,13 +5,17 @@ import {
   isValidOrderStatus,
   parseJsonBody,
 } from "@/lib/api-utils";
+import { requireAdminAuth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
-export async function GET(_request: Request, context: RouteContext) {
+export async function GET(request: Request, context: RouteContext) {
+  const authError = await requireAdminAuth(request);
+  if (authError) return authError;
+
   const { id } = await context.params;
 
   try {
@@ -30,6 +34,9 @@ export async function GET(_request: Request, context: RouteContext) {
 }
 
 export async function PATCH(request: Request, context: RouteContext) {
+  const authError = await requireAdminAuth(request);
+  if (authError) return authError;
+
   const { id } = await context.params;
   const parsed = await parseJsonBody(request);
   if (!parsed.ok) return parsed.response;

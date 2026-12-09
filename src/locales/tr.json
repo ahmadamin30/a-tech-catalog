@@ -1,6 +1,6 @@
 {
   "meta": {
-    "siteTitle": "Eminönü Tech Wholesale",
+    "siteTitle": "A Tech",
     "tagline": "Perakende & Toptan Mobil Aksesuar ve Yedek Parça Kataloğu",
     "location": "Eminönü / Kapalıçarşı, İstanbul"
   },
@@ -105,7 +105,7 @@
     "subtotalLine": "Ara Toplam",
     "savingsLine": "Toptan Tasarrufunuz",
     "totalLine": "Genel Toplam",
-    "footer": "Eminönü Tech Wholesale web kataloğu üzerinden gönderildi."
+    "footer": "A Tech web kataloğu üzerinden gönderildi."
   },
   "admin": {
     "title": "Yönetim Paneli",

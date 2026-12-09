@@ -64,7 +64,7 @@ model OrderLog {
 
 model StoreSettings {
   id                String   @id @default("default")
-  storeName         String   @default("Eminönü Tech Wholesale")
+  storeName         String   @default("A Tech")
   whatsappNumber    String   @default("905000000000")
   currencySymbol    String   @default("₺")
   adminPasswordHash String

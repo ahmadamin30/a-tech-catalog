@@ -21,9 +21,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Eminönü Tech Wholesale | Perakende & Toptan Mobil Aksesuar ve Yedek Parça",
+  title: "A Tech | Perakende & Toptan Mobil Aksesuar ve Yedek Parça",
   description:
-    "Eminönü / Kapalıçarşı, İstanbul merkezli perakende ve toptan cep telefonu aksesuarları, yedek ekranlar, bataryalar, şarj aletleri ve kılıflar kataloğu.",
+    "Eminönü / Kapalıçarşı, İstanbul merkezli A Tech perakende ve toptan cep telefonu aksesuarları, yedek ekranlar, bataryalar, şarj aletleri ve kılıflar kataloğu.",
 };
 
 export default function RootLayout({

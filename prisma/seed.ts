@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("Seeding Eminönü Tech Wholesale database...");
+  console.log("Seeding A Tech database...");
 
   // 1. Seed default StoreSettings
   const adminPasswordHash = await bcrypt.hash("admin123", 10);
@@ -12,13 +12,13 @@ async function main() {
   await prisma.storeSettings.upsert({
     where: { id: "default" },
     update: {
-      storeName: "Eminönü Tech Wholesale",
+      storeName: "A Tech",
       whatsappNumber: "905320001453",
       currencySymbol: "₺",
     },
     create: {
       id: "default",
-      storeName: "Eminönü Tech Wholesale",
+      storeName: "A Tech",
       whatsappNumber: "905320001453",
       currencySymbol: "₺",
       adminPasswordHash,

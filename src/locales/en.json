@@ -1,6 +1,6 @@
 {
   "meta": {
-    "siteTitle": "Eminönü Tech Wholesale",
+    "siteTitle": "A Tech",
     "tagline": "Retail & Wholesale Mobile Accessories & Spare Parts Catalog",
     "location": "Eminönü / Grand Bazaar, Istanbul"
   },
@@ -105,7 +105,7 @@
     "subtotalLine": "Subtotal",
     "savingsLine": "Wholesale Savings",
     "totalLine": "Grand Total",
-    "footer": "Sent via Eminönü Tech Wholesale web catalog."
+    "footer": "Sent via A Tech web catalog."
   },
   "admin": {
     "title": "Admin Dashboard",

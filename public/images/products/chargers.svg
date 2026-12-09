@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#09090B"/>
+  <rect x="24" y="24" width="752" height="552" rx="24" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <rect x="320" y="160" width="160" height="190" rx="22" fill="#111114" stroke="#FAFAFA" stroke-opacity="0.85" stroke-width="3"/>
+  <rect x="362" y="350" width="16" height="44" rx="6" fill="#A1A1AA"/>
+  <rect x="422" y="350" width="16" height="44" rx="6" fill="#A1A1AA"/>
+  <path d="M408 205L378 258H402L392 305L424 248H399L408 205Z" fill="#10B981"/>
+  <text x="400" y="468" text-anchor="middle" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="22" font-weight="600">GaN PD FAST CHARGER</text>
+  <text x="400" y="498" text-anchor="middle" fill="#F59E0B" font-family="system-ui, sans-serif" font-size="14" font-weight="600">20W / 65W POWER DELIVERY</text>
+</svg>

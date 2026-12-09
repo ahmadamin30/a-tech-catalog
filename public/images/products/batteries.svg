@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#09090B"/>
+  <rect x="24" y="24" width="752" height="552" rx="24" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <rect x="322" y="146" width="156" height="248" rx="18" fill="#111114" stroke="#FAFAFA" stroke-width="3"/>
+  <rect x="366" y="126" width="68" height="20" rx="6" fill="#A1A1AA"/>
+  <rect x="342" y="176" width="116" height="44" rx="8" fill="#10B981"/>
+  <rect x="342" y="232" width="116" height="44" rx="8" fill="#10B981" fill-opacity="0.75"/>
+  <rect x="342" y="288" width="116" height="44" rx="8" fill="#10B981" fill-opacity="0.5"/>
+  <rect x="342" y="344" width="116" height="32" rx="6" fill="#10B981" fill-opacity="0.25"/>
+  <text x="400" y="468" text-anchor="middle" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="22" font-weight="600">ZERO-CYCLE SERVICE BATTERY</text>
+  <text x="400" y="498" text-anchor="middle" fill="#10B981" font-family="system-ui, sans-serif" font-size="14" font-weight="600">HIGH CAPACITY • TI CONTROLLER IC</text>
+</svg>

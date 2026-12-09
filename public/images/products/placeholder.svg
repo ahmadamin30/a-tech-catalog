@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#09090B"/>
+  <rect x="24" y="24" width="752" height="552" rx="24" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <circle cx="400" cy="270" r="110" fill="#10B981" fill-opacity="0.08" stroke="#10B981" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="352" y="190" width="96" height="160" rx="18" fill="#09090B" stroke="#FAFAFA" stroke-width="4"/>
+  <rect x="380" y="206" width="40" height="6" rx="3" fill="#27272A"/>
+  <circle cx="400" cy="270" r="24" stroke="#10B981" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="400" y="445" text-anchor="middle" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="24" font-weight="600">EMİNÖNÜ TECH</text>
+  <text x="400" y="478" text-anchor="middle" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="16">MOBILE ACCESSORIES &amp; PARTS</text>
+</svg>

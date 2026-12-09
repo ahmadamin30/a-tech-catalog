@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  nameTr    String
+  nameAr    String?
+  nameEn    String?
+  icon      String?
+  sortOrder Int       @default(0)
+  products  Product[]
+  createdAt DateTime  @default(now())
+}
+
+model Product {
+  id               String   @id @default(cuid())
+  sku              String?  @unique
+  nameTr           String
+  nameAr           String?
+  nameEn           String?
+  descriptionTr    String?
+  descriptionAr    String?
+  descriptionEn    String?
+  compatibleModels String?
+  imageUrl         String   @default("/images/products/placeholder.svg")
+  retailPrice      Float
+  wholesalePrice   Float
+  minWholesaleQty  Int      @default(5)
+  inStock          Boolean  @default(true)
+  featured         Boolean  @default(false)
+  categoryId       String
+  category         Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([categoryId])
+  @@index([inStock])
+  @@index([featured])
+}
+
+model OrderLog {
+  id            String   @id @default(cuid())
+  orderNumber   String   @unique
+  customerName  String
+  customerPhone String
+  customerNote  String?
+  itemsJson     String
+  totalAmount   Float
+  totalSavings  Float    @default(0)
+  language      String   @default("tr")
+  status        String   @default("SENT_TO_WHATSAPP")
+  createdAt     DateTime @default(now())
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model StoreSettings {
+  id                String   @id @default("default")
+  storeName         String   @default("Eminönü Tech Wholesale")
+  whatsappNumber    String   @default("905000000000")
+  currencySymbol    String   @default("₺")
+  adminPasswordHash String
+  updatedAt         DateTime @updatedAt
+}

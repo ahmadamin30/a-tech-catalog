@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#09090B"/>
+  <rect x="24" y="24" width="752" height="552" rx="24" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <ellipse cx="400" cy="368" rx="115" ry="22" fill="#111114" stroke="#A1A1AA" stroke-width="3"/>
+  <path d="M400 360L435 260L370 195" stroke="#FAFAFA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="370" cy="195" r="52" fill="#111114" stroke="#10B981" stroke-width="4"/>
+  <circle cx="370" cy="195" r="24" stroke="#F59E0B" stroke-width="3"/>
+  <text x="400" y="468" text-anchor="middle" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="22" font-weight="600">360° ALUMINUM DESK STAND</text>
+  <text x="400" y="498" text-anchor="middle" fill="#10B981" font-family="system-ui, sans-serif" font-size="14" font-weight="600">CNC MAGSAFE HOLDER</text>
+</svg>

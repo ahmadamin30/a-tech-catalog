@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#09090B"/>
+  <rect x="24" y="24" width="752" height="552" rx="24" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <path d="M240 270C240 190 320 190 380 250C440 310 560 310 560 240" stroke="#10B981" stroke-width="10" stroke-linecap="round"/>
+  <rect x="214" y="266" width="52" height="72" rx="10" fill="#111114" stroke="#FAFAFA" stroke-width="3"/>
+  <rect x="228" y="338" width="24" height="24" rx="4" fill="#A1A1AA"/>
+  <rect x="534" y="176" width="52" height="72" rx="10" fill="#111114" stroke="#FAFAFA" stroke-width="3"/>
+  <rect x="548" y="152" width="24" height="24" rx="4" fill="#A1A1AA"/>
+  <rect x="544" y="198" width="32" height="16" rx="4" fill="#10B981" fill-opacity="0.25" stroke="#10B981" stroke-width="1.5"/>
+  <text x="400" y="468" text-anchor="middle" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="22" font-weight="600">100W BRAIDED USB-C CABLE</text>
+  <text x="400" y="498" text-anchor="middle" fill="#10B981" font-family="system-ui, sans-serif" font-size="14" font-weight="600">LED WATTAGE DISPLAY</text>
+</svg>
